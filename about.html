@@ -77,6 +77,7 @@
 @media(max-width:650px){.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-footer .footer-brand,.site-footer .footer-connect{grid-column:1/-1}.site-footer .social-row{flex-wrap:wrap}}
 </style>
 <style>.prestige-about-page .prestige-about-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}.prestige-about-intro img{display:block;width:100%;height:auto;border:1px solid #d8c59e}@media(max-width:760px){.prestige-about-page .prestige-about-intro{grid-template-columns:1fr}}</style>
+<style>.prestige-mo-video{width:min(100%,310px);margin:0 auto}.prestige-mo-video video{display:block;width:100%;height:auto;background:#102033;border-radius:8px}.prestige-mo-video figcaption{margin-top:8px;color:#102033;font-weight:800}.prestige-mo-video figcaption span{color:#45565c;font-weight:600}</style>
 </head>
 <body>
   <div class="announcement">
@@ -104,7 +105,7 @@
   </header>
 
   <main class="prestige-about-page"><section class="local-seo prestige-about-intro"><div><p class="local-seo-kicker">About Us</p><h1>Meet Prestige Cleaning Co.</h1><p>We’re a locally owned cleaning company serving homes and businesses across Ottawa, Gatineau and surrounding communities. From regular house and apartment cleaning to deep cleans and ongoing commercial service, we help you choose a cleaning plan that fits your space and schedule.</p><p>Every property is different. We start with a walkthrough so we can see the space, talk through your priorities and give you a clear quote. You’ll know what’s included before we start, whether you’re booking a single visit or setting up recurring cleaning.</p></div><img src="assets/prestige-team-at-work.webp" width="1000" height="898" alt="Two Prestige Cleaning Co. team members working in uniform during a residential cleaning" decoding="async"></section>
-<section class="local-seo prestige-owner"><div><p class="local-seo-kicker">Meet the owner</p><h2>Hi, I’m Mo.</h2><p>I’m the owner of Prestige Cleaning Co. If we’ve talked on the phone or met for a walkthrough, you probably know me as Mo. I work with clients to figure out what needs cleaning, what can wait and what schedule makes sense for them.</p><p>What matters to me is keeping things straightforward: listening to what you need, being clear about the quote, and making sure our team knows what we agreed to before we arrive. If there’s an area you want us to pay extra attention to, show me during the walkthrough so we can build it into the plan.</p></div><div class="prestige-photo-slot">Team or job photo</div></section>
+<section class="local-seo prestige-owner"><div><p class="local-seo-kicker">Meet the owner</p><h2>Hi, I’m Mo.</h2><p>I’m the owner of Prestige Cleaning Co. If we’ve talked on the phone or met for a walkthrough, you probably know me as Mo. I work with clients to figure out what needs cleaning, what can wait and what schedule makes sense for them.</p><p>What matters to me is keeping things straightforward: listening to what you need, being clear about the quote, and making sure our team knows what we agreed to before we arrive. If there’s an area you want us to pay extra attention to, show me during the walkthrough so we can build it into the plan.</p></div><figure class="prestige-mo-video"><video id="meet-mo-video" controls muted playsinline preload="none" width="432" height="768" aria-label="Meet Mo, owner of Prestige Cleaning Co."><source src="assets/prestige-meet-mo.mp4" type="video/mp4"></video><figcaption>Meet Mo <span>· Turn on sound to hear his introduction.</span></figcaption></figure></section>
 <section class="local-seo"><h2>What to Expect</h2><div class="prestige-reasons"><article><h3>1. Walk through your space</h3><p>Show us the rooms and details you want taken care of.</p></article><article><h3>2. Get a clear quote</h3><p>We confirm the scope and price before work begins.</p></article><article><h3>3. Book what works for you</h3><p>Choose a one-time clean or a recurring schedule.</p></article></div></section>
 <section class="quote-banner"><div><h2>Ready for a cleaner space?</h2></div><div class="quote-banner-actions"><a href="quote.html">GET A FREE ESTIMATE</a></div></section></main><footer class="site-footer" id="contact">
     <div class="footer-grid">
@@ -119,4 +120,14 @@
       <div class="footer-column footer-connect"><h3>Reviews &amp; Updates</h3><a href="https://maps.app.goo.gl/cJXm3ZDQTRSJs8pV8" target="_blank" rel="noopener noreferrer">Read our Google reviews ↗</a><p>See recent jobs and cleaning tips on Instagram and Facebook.</p><a class="footer-cta" href="quote.html">GET A FREE ESTIMATE</a><div class="social-row"><a href="https://www.instagram.com/prestige_cleaning_co_/" target="_blank" rel="noopener" aria-label="Follow Prestige Cleaning Co on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="social-dot"/></svg></a><a href="https://www.facebook.com/profile.php?id=61594032343513" target="_blank" rel="noopener" aria-label="Follow Prestige Cleaning Co on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8.1c0-.9.3-1.6 1.7-1.6h2V3.8c-.4-.1-1.5-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6V10H7.5v3h3v8H14z"/></svg></a></div></div>
     </div>
     <div class="footer-bottom"><span>© 2026 Prestige Cleaning Co. All rights reserved.</span><a href="#">Back to top ↑</a></div>
-  </footer><script src="script.js"></script></body></html>
+  </footer><script src="script.js"></script><script>
+(() => {
+ const video = document.getElementById('meet-mo-video');
+ if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+ const watcher = new IntersectionObserver(([entry]) => {
+   if (entry.isIntersecting) { watcher.disconnect(); video.muted = true; video.play().catch(() => {}); }
+ }, {threshold: 0.4});
+ watcher.observe(video);
+})();
+</script>
+</body></html>
