@@ -93,6 +93,15 @@
 }
 </style>
 <style>#areas .mobile-map-guide{display:none}@media(max-width:650px){#areas .mobile-map-guide{display:block;margin:16px 0 0;color:#45565c;font-size:14px}#areas .mobile-map-guide a{color:#805407;text-decoration:underline}}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+#areas .service-map-static iframe{pointer-events:none}
+#service-map-geo{position:absolute;inset:0;z-index:1;pointer-events:none}
+#areas .service-map-static.map-ready iframe{visibility:hidden}
+#areas .service-map-static .map-label{display:none}
+#areas .map-credit{display:block;z-index:500}
+#service-map-geo .leaflet-tooltip{background:#102033;color:#fff;border:1px solid #e5be68;border-radius:24px;font:800 clamp(9px,1.4vw,12px)/1.2 Manrope, sans-serif;padding:4px 6px;white-space:nowrap}
+</style>
 </head>
 <body>
   <div class="announcement">
@@ -236,13 +245,10 @@
         </ul>
         <p class="area-note">Not sure if we serve your neighbourhood? Send us your location and we’ll confirm.</p>
         <a class="community-call" href="quote.html#estimate-form">CHECK YOUR AREA <span>→</span></a>
-        <p class="mobile-map-guide">Pinch to zoom or drag to explore. <a href="https://www.openstreetmap.org/#map=10/45.395/-75.790" target="_blank" rel="noopener noreferrer">Open full map ↗</a></p>
       </div>
-      <div class="map-wrap">
-        <iframe title="Map of the Ottawa and Gatineau service area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-76.220%2C45.190%2C-75.360%2C45.600&amp;layer=mapnik"></iframe>
-        <div class="map-shield" aria-label="Highlighted service areas: Ottawa, Nepean, Kanata, Barrhaven, Orléans, Stittsville, Gatineau, Manotick and Findlay Creek">
-          <span class="area-pin pin-stittsville">Stittsville</span><span class="area-pin pin-kanata">Kanata</span><span class="area-pin pin-nepean">Nepean</span><span class="area-pin pin-barrhaven">Barrhaven</span><span class="area-pin pin-ottawa">Ottawa</span><span class="area-pin pin-orleans">Orléans</span><span class="area-pin pin-gatineau">Gatineau</span><span class="area-pin pin-manotick">Manotick</span><span class="area-pin pin-findlay">Findlay Creek</span>
-        </div>
+      <div class="map-wrap service-map-static">
+        <iframe tabindex="-1" title="Non-interactive map of the Ottawa and Gatineau service area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-76.220%2C45.190%2C-75.360%2C45.600&amp;layer=mapnik"></iframe>
+        <div id="service-map-geo" role="img" aria-label="Map showing the Ottawa and Gatineau service areas"></div>
         <div class="map-label"><strong>Prestige Cleaning Co</strong><span>Serving Ottawa, Gatineau &amp; surrounding areas</span></div>
         <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
       </div>
@@ -292,5 +298,28 @@
       openService(location.hash);
     })();
   </script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+ const el=document.getElementById('service-map-geo');
+ if (!el || !window.L) return;
+ const places=[
+ ['Stittsville',45.25848,-75.92064,'left'],['Kanata',45.31280,-75.89405,'left'],
+ ['Nepean',45.34469,-75.76394,'left'],['Barrhaven',45.28017,-75.75971,'left'],
+ ['Manotick',45.22644,-75.68606,'bottom'],['Findlay Creek',45.3195,-75.5997,'right'],
+ ['Ottawa',45.42088,-75.69011,'bottom'],['Gatineau',45.42777,-75.71098,'top'],
+ ['Orléans',45.471,-75.519,'top']
+ ];
+ const map=L.map(el,{zoomControl:false,attributionControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tapHold:false,zoomSnap:0.25,zoomAnimation:false});
+ const bounds=L.latLngBounds(places.map(([,lat,lon])=>[lat,lon]));
+ const fit=()=>{map.invalidateSize({pan:false});map.fitBounds(bounds,{padding:[el.clientWidth<440?63:86,40],animate:false,maxZoom:12});};
+ if ('ResizeObserver' in window) new ResizeObserver(fit).observe(el);
+ else window.addEventListener('resize',fit);
+ fit();
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+ places.forEach(([name,lat,lon,direction])=>L.circleMarker([lat,lon],{radius:4,color:'#102033',weight:1,fillColor:'#e5be68',fillOpacity:1,interactive:false}).bindTooltip(name,{permanent:true,direction,offset:direction==='left'?[-5,0]:direction==='right'?[5,0]:direction==='top'?[0,-5]:[0,5],opacity:1}).addTo(map));
+ el.closest('.map-wrap').classList.add('map-ready');
+})();
+</script>
 </body>
 </html>
