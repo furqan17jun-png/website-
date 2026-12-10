@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prestigecleaningottawa.ca/sitemap.xml
+Sitemap: https://www.prestigecleaningottawa.ca/sitemap.xml
