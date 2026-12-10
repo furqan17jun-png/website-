@@ -40,7 +40,7 @@
   {"@context":"https://schema.org","@type":"LocalBusiness","name":"Prestige Cleaning Co","url":"https://prestige-cleaning-ottawa.furqan17jan.chatgpt.site/","logo":"https://prestige-cleaning-ottawa.furqan17jan.chatgpt.site/assets/prestige-cleaning-logo.webp","telephone":"+1-613-790-5408","email":"operations@prestigecleaningottawa.ca","description":"Residential and commercial cleaning company serving Ottawa and surrounding communities.","sameAs":["https://www.instagram.com/prestige_cleaning_co_/","https://www.facebook.com/profile.php?id=61594032343513"],"areaServed":[{"@type":"City","name":"Ottawa"},{"@type":"City","name":"Nepean"},{"@type":"City","name":"Kanata"},{"@type":"City","name":"Barrhaven"},{"@type":"City","name":"Orléans"},{"@type":"City","name":"Stittsville"},{"@type":"City","name":"Gatineau"}],"knowsAbout":["Residential cleaning","Apartment cleaning","Commercial cleaning","One-time cleaning","Sanitizing"]}
   </script>
   <style>
-    .services-grid.prestige-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1050px;align-items:start}
+    .services-grid.prestige-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1280px;align-items:start}
     .prestige-service.service-card{min-height:0;padding:0}
     .prestige-service summary{cursor:pointer;list-style:none;display:grid;gap:10px;padding:clamp(20px,3vw,40px)}
     .prestige-service summary::-webkit-details-marker{display:none}
@@ -55,6 +55,7 @@
     .service-quote-note{margin:24px auto 0}
     .pin-gatineau{left:66%;top:27%}
     @media(max-width:620px){.services-grid.prestige-service-grid{grid-template-columns:1fr}.pin-gatineau{left:61%;top:28%}}
+      @media(min-width:621px) and (max-width:900px){.services-grid.prestige-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -126,7 +127,7 @@
       <p class="services-kicker">Professional care for every space</p>
       <h2 id="services-title">Services We Offer</h2>
       <div class="services-grid prestige-service-grid">
-        <details class="service-card prestige-service">
+        <details class="service-card prestige-service" id="residential-cleaning">
           <summary><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M17 43h62v39H17z"/><path d="M10 43l9-23h58l9 23z" class="accent"/><path d="M39 55h18v27H39z" class="light"/><path d="M24 52h10v10H24zm38 0h10v10H62z" class="light"/></svg></div><strong>Residential Cleaning</strong><span class="service-description">Houses, townhomes, condos and apartments.</span><span class="service-toggle">View services</span></summary>
           <div class="service-breakdown">
             <h3>Regular &amp; Recurring Cleaning</h3><p>Dusting, kitchen surfaces, bathroom fixtures, vacuuming and mopping. Book once or choose weekly, every two weeks, or monthly.</p>
@@ -136,7 +137,7 @@
             <a href="quote.html?service=house">Request a Free Quote →</a>
           </div>
         </details>
-        <details class="service-card prestige-service">
+        <details class="service-card prestige-service" id="commercial-cleaning">
           <summary><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M14 22h49v60H14z"/><path d="M63 40h19v42H63z" class="soft"/><path d="M23 32h10v10H23zm20 0h10v10H43zM23 50h10v10H23zm20 0h10v10H43zM23 68h10v14H23zm20 0h10v14H43z" class="light"/><path d="M68 49h9v9h-9zm0 15h9v9h-9z" class="accent"/><path d="M9 17h59v8H9z" class="accent"/></svg></div><strong>Commercial Cleaning</strong><span class="service-description">Offices, retail spaces, clinics and managed properties.</span><span class="service-toggle">View services</span></summary>
           <div class="service-breakdown">
             <h3>Recurring Commercial Cleaning</h3><p>Restrooms, breakrooms, reception areas, shared spaces, garbage removal and floors. Ask about after-hours scheduling.</p>
@@ -144,6 +145,15 @@
             <h3>Floor Care &amp; Polishing</h3><p>Book it on its own or with a commercial clean. We confirm what’s suitable for your floor type and condition during the walkthrough.</p>
             <h3>Post-Construction Cleaning</h3><p>After-renovation cleanup for dust on accessible surfaces, fixtures, trim and floors.</p>
             <a href="quote.html?service=commercial">Request a Free Quote →</a>
+          </div>
+        </details>
+        <details class="service-card prestige-service" id="window-gutter-cleaning">
+          <summary><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M16 16h64v64H16z" class="accent"/><path d="M22 22h23v23H22zm29 0h23v23H51zM22 51h23v23H22zm29 0h23v23H51z" class="soft"/></svg></div><strong>Window &amp; Gutter Cleaning</strong><span class="service-description">Interior and exterior window cleaning, plus gutter cleaning for homes.</span><span class="service-toggle">View services</span></summary>
+          <div class="service-breakdown">
+            <h3>Interior Window Cleaning</h3><p>We clean the inside glass. Ask about tracks and sills when requesting a quote.</p>
+            <h3>Exterior Window Cleaning</h3><p>We clean accessible exterior glass and confirm which windows are included.</p>
+            <h3>Gutter Cleaning</h3><p>We clear leaves and debris from accessible gutters to help rainwater flow freely.</p>
+            <a href="quote.html?service=window-gutter">Request a Free Quote →</a>
           </div>
         </details>
       </div>
@@ -199,7 +209,7 @@
         <a class="footer-phone" href="tel:+16137905408"><small>Call for a free estimate</small><strong>(613) 790-5408</strong></a>
         <a class="footer-email" href="mailto:operations@prestigecleaningottawa.ca">operations@prestigecleaningottawa.ca</a>
       </div>
-      <div class="footer-column"><h3>Services</h3><a href="#services">Residential Cleaning</a><a href="#services">Apartment Cleaning</a><a href="#services">Commercial Cleaning</a><a href="#services">One-Time Cleans</a></div>
+      <div class="footer-column"><h3>Services</h3><a href="#residential-cleaning">Residential Cleaning</a><a href="#commercial-cleaning">Commercial Cleaning</a><a href="#window-gutter-cleaning">Window &amp; Gutter Cleaning</a></div>
       <div class="footer-column"><h3>Company</h3><a href="#">About Us</a><a href="#areas">Areas We Serve</a><a href="quote.html">Free Estimate</a><a href="tel:+16137905408">Contact Us</a></div>
       <div class="footer-column footer-connect"><h3>Follow Us</h3><p>Follow Prestige Cleaning Co for cleaning tips, updates and recent work.</p><a class="footer-cta" href="quote.html">GET A FREE ESTIMATE</a><div class="social-row"><a href="https://www.instagram.com/prestige_cleaning_co_/" target="_blank" rel="noopener" aria-label="Follow Prestige Cleaning Co on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="social-dot"/></svg></a><a href="https://www.facebook.com/profile.php?id=61594032343513" target="_blank" rel="noopener" aria-label="Follow Prestige Cleaning Co on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8.1c0-.9.3-1.6 1.7-1.6h2V3.8c-.4-.1-1.5-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6V10H7.5v3h3v8H14z"/></svg></a></div></div>
     </div>
@@ -221,5 +231,18 @@
     </section>
   </div>
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const openService = (hash) => {
+        const card = document.getElementById(hash.slice(1));
+        if (card?.matches('details.prestige-service')) card.open = true;
+      };
+      document.querySelectorAll('.footer-column a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => openService(link.hash));
+      });
+      window.addEventListener('hashchange', () => openService(location.hash));
+      openService(location.hash);
+    })();
+  </script>
 </body>
 </html>
