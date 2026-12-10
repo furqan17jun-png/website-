@@ -4,10 +4,36 @@ toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');to
 
 const quoteModal=document.querySelector('#quote-modal');
 const quoteDialog=quoteModal?.querySelector('.quote-dialog');
-const openQuote=()=>{if(!quoteModal)return;quoteModal.hidden=false;document.body.classList.add('modal-open');requestAnimationFrame(()=>quoteModal.classList.add('visible'));quoteDialog?.querySelector('.quote-close')?.focus();};
-const closeQuote=()=>{if(!quoteModal)return;quoteModal.classList.remove('visible');document.body.classList.remove('modal-open');setTimeout(()=>{quoteModal.hidden=true;},220);try{sessionStorage.setItem('prestigeQuoteSeen','1');}catch{}}
-document.querySelectorAll('[data-open-quote]').forEach(button=>button.addEventListener('click',openQuote));
-document.querySelectorAll('[data-close-quote]').forEach(button=>button.addEventListener('click',closeQuote));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!quoteModal?.hidden)closeQuote();});
-let quoteSeen=false;try{quoteSeen=sessionStorage.getItem('prestigeQuoteSeen')==='1';}catch{}
-if(!quoteSeen)setTimeout(openQuote,7000);
+if (quoteModal && quoteDialog) {
+  let timer, previousFocus;
+  const focusable=()=>[...quoteDialog.querySelectorAll('button:not([disabled]),a[href]')];
+  const openQuote=()=>{
+    clearTimeout(timer);
+    if (!quoteModal.hidden) return;
+    previousFocus=document.activeElement;
+    quoteModal.hidden=false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(()=>{if (!quoteModal.hidden) quoteModal.classList.add('visible');});
+    focusable()[0]?.focus();
+  };
+  const closeQuote=()=>{
+    if (quoteModal.hidden) return;
+    quoteModal.classList.remove('visible');
+    quoteModal.hidden=true;
+    document.body.classList.remove('modal-open');
+    if (previousFocus && previousFocus!==document.body) previousFocus.focus({preventScroll:true});
+  };
+  document.querySelectorAll('[data-open-quote]').forEach(button=>button.addEventListener('click',openQuote));
+  quoteModal.querySelectorAll('[data-close-quote]').forEach(button=>button.addEventListener('click',closeQuote));
+  document.addEventListener('keydown',event=>{
+    if (quoteModal.hidden) return;
+    if (event.key==='Escape') { event.preventDefault(); closeQuote(); }
+    if (event.key!=='Tab') return;
+    const items=focusable(), first=items[0], last=items.at(-1);
+    if (!first) return;
+    if (!quoteDialog.contains(document.activeElement) || (event.shiftKey?document.activeElement===first:document.activeElement===last)) {
+      event.preventDefault(); (event.shiftKey?last:first).focus();
+    }
+  });
+  timer=setTimeout(openQuote,5000);
+}
